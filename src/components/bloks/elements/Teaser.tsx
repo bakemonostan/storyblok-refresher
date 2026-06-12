@@ -7,6 +7,8 @@ export interface TeaserBlok extends SbBlokData {
 }
 
 export default function Teaser({ blok }: { blok: TeaserBlok }) {
+  if (!blok.headline) return null;
+
   return (
     <Container {...storyblokEditable(blok)}>
       <h2 className='text-3xl font-bold'>{blok.headline}</h2>

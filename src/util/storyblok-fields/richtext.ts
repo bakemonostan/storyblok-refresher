@@ -24,9 +24,11 @@ export function parseStoryblokRichText(
 ): StoryblokRichTextDocumentNode | null {
   if (richtext == null || richtext.content == null) return null;
   if (richtext.content.length === 0) return null;
-  // Single paragraph with no inline content = blank editor state.
-  if (richtext.content.length === 1 && (richtext.content[0] as StoryblokRichTextDocumentNode).content == null) {
-    return null;
+  // Single paragraph that is empty (null, undefined, or empty array) = blank editor state.
+  if (richtext.content.length === 1) {
+    const first = richtext.content[0] as StoryblokRichTextDocumentNode;
+    const c = first.content;
+    if (c == null || (Array.isArray(c) && c.length === 0)) return null;
   }
   return richtext;
 }
